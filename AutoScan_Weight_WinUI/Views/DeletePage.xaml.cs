@@ -1,3 +1,4 @@
+using AutoScan_Weight_WinUI.Models;
 using AutoScan_Weight_WinUI.ViewModels;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -8,9 +9,11 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
+using System.Xml.Serialization;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
 
@@ -26,6 +29,8 @@ namespace AutoScan_Weight_WinUI.Views
     {
 
         public DeleteViewModel ViewModel { get; }
+
+        
         public DeletePage()
         {
             InitializeComponent();
@@ -42,5 +47,17 @@ namespace AutoScan_Weight_WinUI.Views
                
         //    }
         //}
+
+       private void Withdraw_Click(object sender, RoutedEventArgs e)
+        {
+            List<PalletDetailModel> selectedProducts = ViewModel.DataWeight.Where(p => p.IsCheck).ToList();
+            ViewModel.Products_SelectionChanged(selectedProducts);
+        }
+
+        private void Delete_Click(object sender, RoutedEventArgs e)
+        {
+            List<PalletDetailModel> selectedProducts = ViewModel.DataWeight.Where(p => p.IsCheck).ToList();
+            ViewModel.Products_SelectionChanged(selectedProducts);
+        }
     }
 }

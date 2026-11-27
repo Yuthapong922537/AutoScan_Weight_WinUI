@@ -115,11 +115,11 @@
                         <ComboBox Width="200"
                                   Header="Order"
                                   x:Name="OrderNoComboBox"
-                                    CornerRadius="12"
-                                    IsEditable="True"
-                                    IsTextSearchEnabled="True"
-                                    HorizontalAlignment="Stretch"                                   
-                                    PlaceholderText="-- กรุณาเลือก --"  
+                                  CornerRadius="12"
+                                  IsEditable="True"
+                                  IsTextSearchEnabled="True"
+                                  HorizontalAlignment="Stretch"                                   
+                                  PlaceholderText="-- กรุณาเลือก --"  
                                   ItemsSource="{Binding OrderNo}"
                                   SelectedItem="{Binding SelectedOrderNo,Mode=TwoWay}">
 
@@ -479,7 +479,7 @@
                                     </controls:DataGridTemplateColumn>
 
                                   
-                                    <controls:DataGridTemplateColumn 
+                                    <!--<controls:DataGridTemplateColumn 
                                         Header="KeepingArea"
                                         Width="200">
 
@@ -492,7 +492,7 @@
                                                 </Border>
                                             </DataTemplate>
                                         </controls:DataGridTemplateColumn.CellTemplate>
-                                    </controls:DataGridTemplateColumn>
+                                    </controls:DataGridTemplateColumn>-->
 
 
                                     <controls:DataGridTextColumn
@@ -609,8 +609,8 @@
                                                 <Border Background="{Binding Weight, Converter={StaticResource WeightToBrushConverter}}"
                                              CornerRadius="12"
                                              Padding="5">
-                                                    <!--{Binding ReceiveText, Mode=TwoWay}-->
-                                                    <!--<TextBlock Text="{Binding ReceiveText, Mode=TwoWay}" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center" HorizontalAlignment="Center"/>-->
+                                                    <!--{Binding ReceiveText, Mode=TwoWay}--><!--
+                                                    <TextBlock Text="{Binding ReceiveText, Mode=TwoWay}" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center" HorizontalAlignment="Center"/>-->
 
                                                     <TextBlock Text="{Binding Weight}" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                                                 </Border>
@@ -619,7 +619,7 @@
                                     </controls:DataGridTemplateColumn>
 
 
-                                    <controls:DataGridTemplateColumn 
+                                    <!--<controls:DataGridTemplateColumn 
                                      Header="KeepingArea"
                                      Width="200">
 
@@ -632,8 +632,7 @@
                                                 </Border>
                                             </DataTemplate>
                                         </controls:DataGridTemplateColumn.CellTemplate>
-                                    </controls:DataGridTemplateColumn>
-
+                                    </controls:DataGridTemplateColumn>-->
 
                                     <controls:DataGridTextColumn
                                              Header="Size"
@@ -671,8 +670,8 @@
                         </Grid.RowDefinitions>
 
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="1270"/>
-                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="1100"/>
+                            <ColumnDefinition Width="480"/>
 
                         </Grid.ColumnDefinitions>
 

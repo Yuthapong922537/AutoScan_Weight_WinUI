@@ -482,7 +482,7 @@ namespace AutoScan_Weight_WinUI.Services
                 {
                     sqlstr = "select DISTINCT OrderNo , PackNo , FinalDest , ScanCarton " +
                             "from Scan_order_InoutStatus " +
-                            "Where OrderNo Like 'YP%' order by OrderNo DESC";
+                            "Where (OrderNo Like 'YPS%' or OrderNo Like 'YPOL%') order by OrderNo DESC";
                     SqlCommand cmd = new SqlCommand(sqlstr, connectSQL.conn);
                     
                     RS = cmd.ExecuteReader();
@@ -925,9 +925,9 @@ namespace AutoScan_Weight_WinUI.Services
 
         }
 
-        public List<DataCarton> UpdatePlaceStatus(string barcode)
+        public bool UpdatePlaceStatus(string barcode)
         {
-            List<DataCarton> result = new List<DataCarton>();
+            bool result = false;
             ConnectSQL connectSQL = new ConnectSQL();
 
             try
@@ -945,10 +945,13 @@ namespace AutoScan_Weight_WinUI.Services
                     RS = cmd.ExecuteReader();
                 }
 
+                result = true;
+
 
             }
             catch (Exception ex)
             {
+                result = false;
                 throw new Exception(ex.Message);
             }
             finally

@@ -23,6 +23,8 @@ namespace AutoScan_Weight_WinUI.ViewModels
     public partial class AreaViewModel : ObservableObject
     {
         private readonly QueryPallet queryPallet = new();
+
+        
         private List<PalletDetailModel> Pallet = new();
         private readonly AreaService _service = new();
         private readonly DispatcherTimer _refreshTimer = new();
@@ -106,6 +108,12 @@ namespace AutoScan_Weight_WinUI.ViewModels
 
         private bool _isInitialized;
 
+        [ObservableProperty]
+        private string use_Space = string.Empty;
+
+        [ObservableProperty]
+        private string borrow_Space = string.Empty;
+
         public AreaViewModel()
         {
             //queryPallet = _querypallet;
@@ -155,8 +163,7 @@ namespace AutoScan_Weight_WinUI.ViewModels
                 Areas.Add(item);
             }
 
-            Debug.WriteLine(
-        $"Initialize: IsAdmin={IsAdmin}, Areas.Count={Areas.Count}");
+            Debug.WriteLine($"Initialize: IsAdmin={IsAdmin}, Areas.Count={Areas.Count}");
 
             // Load Order In Combobox search
             Pallet = queryPallet.GetOrderNOAll();
@@ -164,6 +171,16 @@ namespace AutoScan_Weight_WinUI.ViewModels
 
             // Load PackingList In Combobox serach
             PackingListCombo = new ObservableCollection<string>(Pallet.Select(x => x.DocNo).Where(s => s != null).Distinct().ToList());
+
+            var GetPersentage = queryPallet.GetPercentage();
+            var GetPersentage_Use = queryPallet.GetPercentage_Use();
+            var GetPersentage_Borrow = queryPallet.GetPercentage_Borrow();
+
+            double usePercentage = (GetPersentage_Use[0].Use_Persen  / (double)GetPersentage[0].All_Persen) * 100;
+            double borrowPercentage = (GetPersentage_Borrow[0].Borrow_Persen  / (double)GetPersentage[0].All_Persen) * 100;
+
+            Use_Space = usePercentage.ToString("F2") + " %";
+            Borrow_Space = borrowPercentage.ToString("F2") + " %";
 
         }
 
@@ -174,8 +191,6 @@ namespace AutoScan_Weight_WinUI.ViewModels
         {
             //return _service.SwapArea(source, target);
             bool success = _service.SwapArea(source, target);
-
-
 
             RefreshArea();
 

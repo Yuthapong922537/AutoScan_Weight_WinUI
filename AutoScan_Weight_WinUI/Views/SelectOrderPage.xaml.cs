@@ -68,6 +68,7 @@ namespace AutoScan_Weight_WinUI.Views
 
         protected override void OnNavigatedFrom(NavigationEventArgs e)
         {
+            ViewModel.ClearFillters();
             ViewModel.Deactivate();
 
             base.OnNavigatedFrom(e);

@@ -58,6 +58,9 @@ namespace AutoScan_Weight_WinUI.Models
         [ObservableProperty]
         private string qty = string.Empty;
 
+        [ObservableProperty]
+        private bool isCheck = false;
+
 
 
     }

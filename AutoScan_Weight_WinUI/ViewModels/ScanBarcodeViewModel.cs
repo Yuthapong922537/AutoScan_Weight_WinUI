@@ -389,11 +389,16 @@ namespace AutoScan_Weight_WinUI.ViewModels
             }
             else
             {
-                App.DialogService.ShowMessageAsync("❌ Fail the Data", "Not Update Weight.");
+              await  App.DialogService.ShowMessageAsync("❌ Fail the Data", "Not Update Weight.");
             }
 
             // Update PLACED
-            cartons_Weight = queryAll.UpdatePlaceStatus(BarcodeCarton);
+            bool carton_weight = queryAll.UpdatePlaceStatus(BarcodeCarton);
+
+            if (carton_weight == false)
+            {
+                await App.DialogService.ShowMessageAsync("❌ Fail the Data", "กรุณาช่างใหม่");
+            }
 
 
         }
@@ -422,7 +427,27 @@ namespace AutoScan_Weight_WinUI.ViewModels
 
         }
 
-        
+        public void ClearFillter()
+        {
+            BarcodeCarton = string.Empty;
+            TextCarton = string.Empty;
+            TextWeight = string.Empty;
+            TextArea = string.Empty;
+            TextCartonOf = string.Empty;
+            TextOfAll = string.Empty;
+            TextAlready = string.Empty;
+            ColorRight = new SolidColorBrush(Colors.Red);
+            ColorCarton = new SolidColorBrush(Colors.Red);
+            ColorWeight = new SolidColorBrush(Colors.Red);
+            ColorCartonOf = new SolidColorBrush(Colors.Red);
+            ColorOfAll = new SolidColorBrush(Colors.Red);
+            ColorAlready = new SolidColorBrush(Colors.Red);
+
+            DataWeight = null;
+            DataDetails = null;
+        }
+
+
 
     }
 }

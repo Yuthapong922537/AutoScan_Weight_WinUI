@@ -11,7 +11,7 @@
   <Identity
     Name="58f8a03b-ccab-4d53-b0db-49a9f0e0ff8e"
     Publisher="CN=InnovationTeam"
-    Version="1.0.15.0" />
+    Version="1.0.19.0" />
 
   <mp:PhoneIdentity PhoneProductId="58f8a03b-ccab-4d53-b0db-49a9f0e0ff8e" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 

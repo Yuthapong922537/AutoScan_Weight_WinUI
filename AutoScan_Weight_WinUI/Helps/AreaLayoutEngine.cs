@@ -30,16 +30,25 @@ namespace AutoScan_Weight_WinUI.Helps
         private const int Adjust_zoneE_Top = 150;
 
         private const int Adjust_zoneF_Left = 0;
-        private const int Adjust_zoneF_Top = 60;
+        private const int Adjust_zoneF_Top = 130;
 
         private const int Adjust_zoneG_Left = 0;
-        private const int Adjust_zoneG_Top = 90;
+        private const int Adjust_zoneG_Top = 160;
 
         private const int Adjust_zoneH_Left = 0;
         private const int Adjust_zoneH_Top = 60;
 
         private const int Adjust_zoneI_Left = 0;
         private const int Adjust_zoneI_Top = 120;
+
+        private const int Adjust_zoneJ_Left = 0;
+        private const int Adjust_zoneJ_Top = 120;
+
+        private const int Adjust_zoneK_Left = 0;
+        private const int Adjust_zoneK_Top = 120;
+
+        private const int Adjust_zoneL_Left = 0;
+        private const int Adjust_zoneL_Top = 120;
 
         private static readonly Dictionary<char, (double Left, double Top)> ZoneOrigin = new()
         {
@@ -53,7 +62,10 @@ namespace AutoScan_Weight_WinUI.Helps
             {'G', (550 + Adjust_zoneF_Left, 160 + Adjust_zoneF_Top) },
             {'F', (550 + Adjust_zoneG_Left, 300 + Adjust_zoneG_Top) },
             {'H', (850 + Adjust_zoneH_Left, 160 + Adjust_zoneH_Top) },
-            {'I', (850 + Adjust_zoneI_Left, 440 + Adjust_zoneI_Top) }
+            {'I', (850 + Adjust_zoneI_Left, 440 + Adjust_zoneI_Top) },
+            {'J', (550 + Adjust_zoneJ_Left, 0 + Adjust_zoneJ_Top)  },
+            {'K', (550 + Adjust_zoneK_Left, 510 + Adjust_zoneK_Top)  },
+            {'L', (480 + Adjust_zoneL_Left, 610 + Adjust_zoneL_Top)  }
         };
 
         public static void SetPosition(AreaModel area)
@@ -90,20 +102,20 @@ namespace AutoScan_Weight_WinUI.Helps
             // Zone E (9 ช่อง)
             // -------------------------
             else if (zone is 'E')
-                if (index <= 5)
+                if (index <= 4)
                 {
-                    area.Left = origin.Left + (5 - index) * CellSize;
+                    area.Left = origin.Left + (4 - index) * CellSize;
                     area.Top = origin.Top + CellSize;
                 }
                 else
                 {
-                    area.Left = origin.Left + (index - 6) * CellSize;
+                    area.Left = origin.Left + (index - 5) * CellSize;
                     area.Top = origin.Top;
                 }
             // -------------------------
             // Zone F-G (6 ช่อง)
             // -------------------------
-            else if (zone is 'F' or 'G')
+            else if (zone is 'F' or 'G' or 'J' or 'K' or 'L')
             {
                 if (index <= 3)
                 {

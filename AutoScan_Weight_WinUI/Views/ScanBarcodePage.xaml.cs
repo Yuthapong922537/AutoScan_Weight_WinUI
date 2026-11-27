@@ -96,6 +96,9 @@ namespace AutoScan_Weight_WinUI.Views
 
         protected override void OnNavigatedFrom(NavigationEventArgs e)
         {
+            // Clear combobox selection when navigating away from the page
+            ViewModel.ClearFillter();
+            // Clear SerialPort when navigating away from the page
             ViewModel.Deactivate();
 
             base.OnNavigatedFrom(e);

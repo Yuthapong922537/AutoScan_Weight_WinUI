@@ -113,19 +113,68 @@ xmlns:controls="using:AutoScan_Weight_WinUI.Views.Controls">
 
                 <TextBlock
                      Text="ZONE G"
-                     Canvas.Left="620"
-                     Canvas.Top="180"
+                     Canvas.Left="730"
+                     Canvas.Top="330"
                      FontSize="24"
                      FontWeight="Bold"
-                     Style="{StaticResource MyTextSytle}"/>
+                     Style="{StaticResource MyTextSytle}"
+                        RenderTransformOrigin="0.5,0.5">
+                    <TextBlock.RenderTransform>
+                        <RotateTransform Angle="90"/>
+                    </TextBlock.RenderTransform>
+                </TextBlock>
 
                 <TextBlock
                      Text="ZONE F"
-                     Canvas.Left="620"
-                     Canvas.Top="350"
+                     Canvas.Left="730"
+                     Canvas.Top="500"
                      FontSize="24"
                      FontWeight="Bold"
-                     Style="{StaticResource MyTextSytle}"/>
+                     Style="{StaticResource MyTextSytle}"
+                            RenderTransformOrigin="0.5,0.5">
+                    <TextBlock.RenderTransform>
+                        <RotateTransform Angle="90"/>
+                    </TextBlock.RenderTransform>
+                </TextBlock>
+
+                <TextBlock
+                     Text="ZONE J"
+                     Canvas.Left="730"
+                     Canvas.Top="180"
+                     FontSize="24"
+                     FontWeight="Bold"
+                     Style="{StaticResource MyTextSytle}"
+                    RenderTransformOrigin="0.5,0.5">
+                    <TextBlock.RenderTransform>
+                        <RotateTransform Angle="90"/>
+                    </TextBlock.RenderTransform>
+                </TextBlock>
+
+                <TextBlock
+                      Text="ZONE K"
+                      Canvas.Left="730"
+                      Canvas.Top="680"
+                      FontSize="24"
+                      FontWeight="Bold"
+                      Style="{StaticResource MyTextSytle}"
+                     RenderTransformOrigin="0.5,0.5">
+                    <TextBlock.RenderTransform>
+                        <RotateTransform Angle="90"/>
+                    </TextBlock.RenderTransform>
+                </TextBlock>
+
+                <TextBlock
+                       Text="ZONE L"
+                       Canvas.Left="730"
+                       Canvas.Top="820"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Style="{StaticResource MyTextSytle}"
+                      RenderTransformOrigin="0.5,0.5">
+                    <TextBlock.RenderTransform>
+                        <RotateTransform Angle="90"/>
+                    </TextBlock.RenderTransform>
+                </TextBlock>
 
                 <TextBlock
                      Text="Warehouse2 (Zone H)"
@@ -161,7 +210,7 @@ xmlns:controls="using:AutoScan_Weight_WinUI.Views.Controls">
                       ItemsSource="{Binding SearchText}"
                       SelectedItem="{Binding SelectedSearchText,Mode=TwoWay}"
                       Canvas.Left="550"
-                      Canvas.Top="20">
+                      Canvas.Top="-5">
                     <ComboBox.Header>
                         <TextBlock Text="Order"
                         Style="{StaticResource MyTextSytle}"
@@ -181,7 +230,7 @@ xmlns:controls="using:AutoScan_Weight_WinUI.Views.Controls">
                        ItemsSource="{Binding DocNoCombo}"
                        SelectedItem="{Binding SelectedDocNo,Mode=TwoWay}"
                        Canvas.Left="700"
-                       Canvas.Top="20">
+                       Canvas.Top="-5">
                     <ComboBox.Header>
                         <TextBlock Text="DocNo"
                             Style="{StaticResource MyTextSytle}"
@@ -201,7 +250,7 @@ xmlns:controls="using:AutoScan_Weight_WinUI.Views.Controls">
                            ItemsSource="{Binding FinalCombo}"
                            SelectedItem="{Binding SelectedFinal,Mode=TwoWay}"
                            Canvas.Left="850"
-                           Canvas.Top="20">
+                           Canvas.Top="-5">
                     <ComboBox.Header>
                         <TextBlock Text="FinalDest"
                             Style="{StaticResource MyTextSytle}"
@@ -221,7 +270,7 @@ xmlns:controls="using:AutoScan_Weight_WinUI.Views.Controls">
                             ItemsSource="{Binding CartonCombo}"
                             SelectedItem="{Binding SelectedCartons,Mode=TwoWay}"
                             Canvas.Left="1000"
-                            Canvas.Top="20">
+                            Canvas.Top="-5">
                     <ComboBox.Header>
                         <TextBlock Text="Carton"
                             Style="{StaticResource MyTextSytle}"
@@ -239,8 +288,8 @@ xmlns:controls="using:AutoScan_Weight_WinUI.Views.Controls">
                              PlaceholderText="-- กรุณาเลือก --"  
                              ItemsSource="{Binding PackingListCombo}"
                              SelectedItem="{Binding SelectedPackingList,Mode=TwoWay}"
-                             Canvas.Left="550"
-                             Canvas.Top="90">
+                             Canvas.Left="730"
+                             Canvas.Top="55">
                     <ComboBox.Header>
                         <TextBlock Text="PackingList"
                                      Style="{StaticResource MyTextSytle}"
@@ -258,8 +307,8 @@ xmlns:controls="using:AutoScan_Weight_WinUI.Views.Controls">
                              PlaceholderText="-- กรุณาเลือก --"  
                              ItemsSource="{Binding GroupTypeCombo}"
                              SelectedItem="{Binding SelectedGroupType,Mode=TwoWay}"
-                             Canvas.Left="750"
-                             Canvas.Top="90">
+                             Canvas.Left="930"
+                             Canvas.Top="55">
                     <ComboBox.Header>
                         <TextBlock Text="GroupType"
                              Style="{StaticResource MyTextSytle}"
@@ -280,34 +329,76 @@ xmlns:controls="using:AutoScan_Weight_WinUI.Views.Controls">
                     Content="Clear"
                     Command="{Binding ClearSearchCommand}"
                     Canvas.Left="1150"
-                    Canvas.Top="52"
+                    Canvas.Top="28"
                     Style="{StaticResource MyButtonStyle}"/>
 
                 <Line Stroke="#B7FF72"
                       X1="0" Y1="0"
-                      X2="250" Y2="0"
+                      X2="0" Y2="750"
                       StrokeThickness="5"
-                      Canvas.Left="550"
-                      Canvas.Top="560"/>
+                      Canvas.Left="790"
+                      Canvas.Top="150"/>
 
-                <Line Stroke="#B7FF72"
+                <!--<Line Stroke="#B7FF72"
                       X1="0" Y1="0"
                       X2="250" Y2="0"
                       StrokeThickness="5"
                       Canvas.Left="550"
-                      Canvas.Top="800"/>
+                      Canvas.Top="800"/>-->
+
+                <TextBlock Text="Use Space =" 
+                           FontSize="24" 
+                           Style="{StaticResource MyTextSytle}" 
+                           FontWeight="Bold"
+                           Canvas.Left="50"
+                           Canvas.Top="790"/>
+
+                <TextBlock Text="{Binding Use_Space}" 
+                           FontSize="24" 
+                           Style="{StaticResource MyTextSytle}" 
+                           FontWeight="Bold"
+                           Canvas.Left="280"
+                           Canvas.Top="790"/>
+
+                <!--<TextBlock Text="%" 
+                           FontSize="24" 
+                           Style="{StaticResource MyTextSytle}" 
+                           FontWeight="Bold"
+                           Canvas.Left="350"
+                           Canvas.Top="790"/>-->   
+
+                <TextBlock Text="Reserved Space =" 
+                           FontSize="24" 
+                           Style="{StaticResource MyTextSytle}" 
+                           FontWeight="Bold"
+                           Canvas.Left="50"
+                           Canvas.Top="830"/>
+
+                <TextBlock Text="{Binding Borrow_Space}" 
+                           FontSize="24" 
+                           Style="{StaticResource MyTextSytle}" 
+                           FontWeight="Bold"
+                           Canvas.Left="280"
+                           Canvas.Top="830"/>       
+
+                <!--<TextBlock Text="%" 
+                           FontSize="24" 
+                           Style="{StaticResource MyTextSytle}" 
+                           FontWeight="Bold"
+                           Canvas.Left="350"
+                           Canvas.Top="830"/>-->   
 
                 <TextBlock Text="Status" 
                            FontSize="24" 
                            Style="{StaticResource MyTextSytle}" 
                            FontWeight="Bold"
-                           Canvas.Left="550"
-                           Canvas.Top="570"/>
+                           Canvas.Left="50"
+                           Canvas.Top="870"/>
 
                 <Ellipse Width="20" 
                          Height="20"
-                         Canvas.Left="550"
-                         Canvas.Top="620"
+                         Canvas.Left="170"
+                         Canvas.Top="880"
                          Fill="Yellow"
                          Stroke="Yellow"
                          StrokeThickness="2"/>
@@ -316,13 +407,13 @@ xmlns:controls="using:AutoScan_Weight_WinUI.Views.Controls">
                            FontSize="24" 
                            Style="{StaticResource MyTextSytle}" 
                            FontWeight="Bold"
-                           Canvas.Left="590"
-                           Canvas.Top="610"/>
+                           Canvas.Left="200"
+                           Canvas.Top="872"/>
 
                 <Ellipse Width="20" 
                          Height="20"
-                         Canvas.Left="550"
-                         Canvas.Top="660"
+                         Canvas.Left="300"
+                         Canvas.Top="880"
                          Fill="IndianRed"
                          Stroke="IndianRed"
                          StrokeThickness="2"/>
@@ -331,13 +422,13 @@ xmlns:controls="using:AutoScan_Weight_WinUI.Views.Controls">
                              FontSize="24" 
                              Style="{StaticResource MyTextSytle}" 
                              FontWeight="Bold"
-                             Canvas.Left="590"
-                             Canvas.Top="650"/>
+                             Canvas.Left="330"
+                             Canvas.Top="872"/>
 
                 <Ellipse Width="20" 
                          Height="20"
-                         Canvas.Left="550"
-                         Canvas.Top="740" 
+                         Canvas.Left="410"
+                         Canvas.Top="880" 
                          Fill="Orange"
                          Stroke="Orange"
                          StrokeThickness="2"/>
@@ -346,13 +437,13 @@ xmlns:controls="using:AutoScan_Weight_WinUI.Views.Controls">
                              FontSize="24" 
                              Style="{StaticResource MyTextSytle}" 
                              FontWeight="Bold"
-                             Canvas.Left="590"
-                             Canvas.Top="730"/>
+                             Canvas.Left="440"
+                             Canvas.Top="872"/>
 
                 <Ellipse Width="20" 
                           Height="20"
                           Canvas.Left="550"
-                          Canvas.Top="700" 
+                          Canvas.Top="880" 
                           Fill="#50545D"
                           Stroke="#50545D"
                           StrokeThickness="2"/>
@@ -361,8 +452,8 @@ xmlns:controls="using:AutoScan_Weight_WinUI.Views.Controls">
                              FontSize="24" 
                              Style="{StaticResource MyTextSytle}" 
                              FontWeight="Bold"
-                             Canvas.Left="590"
-                             Canvas.Top="690"/>
+                             Canvas.Left="580"
+                             Canvas.Top="872"/>
                 
                 <Rectangle  x:Name="MyRectangle"
                             Width="400" 
@@ -384,7 +475,7 @@ xmlns:controls="using:AutoScan_Weight_WinUI.Views.Controls">
                             Content="Update Invoice"
                             Command="{Binding InvoicCommand}"
                             Canvas.Left="1090"
-                            Canvas.Top="100"
+                            Canvas.Top="90"
                             Style="{StaticResource MyButtonStyle}"/>
 
             </Canvas>  

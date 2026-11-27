@@ -27,7 +27,8 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="100"/>
                     <RowDefinition Height="110"/>
-                    <RowDefinition Height="500"/>
+                    <RowDefinition Height="110"/>
+                    <RowDefinition Height="110"/>
                     <RowDefinition Height="Auto"/>
 
 
@@ -65,18 +66,21 @@
             <Grid Grid.Row="1">
 
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="950"/>
-                    <ColumnDefinition Width="350"/>
-                    <ColumnDefinition Width="450"/>
-                    <ColumnDefinition Width="400"/>
+                    <ColumnDefinition Width="*"/>
+                    
 
                 </Grid.ColumnDefinitions>
 
                 <Border Grid.Column="0" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorSecondary}" Margin="50,20,0,0">
 
                     <StackPanel Orientation="Horizontal" Margin="20,0,0,0">
-                        <!--<Image Source="C:\Users\yuthapong.d\source\repos\AutoScan_Weight_WinUI/barcode.png" Height="50" />-->
-                        <!--<FontIcon Glyph="&#xEC5A;" FontSize="40" Foreground="{ThemeResource CardBackgroundFillColorSecondary}" Margin="0,20,0,0"/>-->
+
+                        <StackPanel>
+                            <TextBlock Text="1. ยกเลิกทั้ง PackingList" FontSize="20" FontWeight="SemiBold"  VerticalAlignment="Center" />
+                            <TextBlock Text="(Cancle Packinglist)" FontSize="18" FontWeight="SemiBold"  VerticalAlignment="Center"/>
+                        </StackPanel>
+                        
+              
                         <ComboBox Width="200"
                                   
                                   x:Name="OrderNoComboBox"
@@ -86,7 +90,8 @@
                                     HorizontalAlignment="Stretch"                                   
                                     PlaceholderText="-- กรุณาเลือก --"  
                                   ItemsSource="{Binding PackingList}"
-                                  SelectedItem="{Binding SelectedPacking,Mode=TwoWay}">
+                                  SelectedItem="{Binding SelectedPacking,Mode=TwoWay}"
+                                  Margin="105,0,0,0">
                             <ComboBox.Header>
                                 <TextBlock Text="PackingList"
                                             Foreground="Red"
@@ -96,87 +101,23 @@
 
                         </ComboBox>
 
-                        <!--<ComboBox Width="250"
-                                  
-                                  x:Name="PackNoComboBox"
-                                  
-                                  CornerRadius="12"
-                                  IsEditable="True"
-                                  IsTextSearchEnabled="True"
-                                  HorizontalAlignment="Stretch"                                   
-                                  PlaceholderText=" กรุณาเลือก "
-                                  ItemsSource="{Binding PackNo}"
-                                  SelectedItem="{Binding SelectedPackNo,Mode=TwoWay}" Margin="50,0,0,0">
-                            <ComboBox.Header>
-                                <TextBlock Text="PackNo"
-                                            Foreground="GreenYellow"
-                                            FontWeight="SemiBold"
-                                           FontSize="24"/>
-                            </ComboBox.Header>
+                        <Button Content="Cancle" 
+                                Command="{Binding DeleteCommand}"
+                                VerticalAlignment="Center"
+                                Width="200"
+                                Height="50"
+                                Margin="585,0,0,0"
+                                Style="{StaticResource MyButtonStyle}"
+                                />
 
-                        </ComboBox>-->
-
-                        <!--<ComboBox Width="100"
-                                  
-                                  
-                                  x:Name="FinalDestComboBox"
-                                  CornerRadius="12"
-                                  IsEditable="True"
-                                  IsTextSearchEnabled="True"
-                                  HorizontalAlignment="Stretch"                                   
-                                  PlaceholderText=" กรุณาเลือก "
-                                  ItemsSource="{Binding FinalDest}"
-                                  SelectedItem="{Binding SelectedFinalDest,Mode=TwoWay}" Margin="50,0,0,0">
-
-                            <ComboBox.Header>
-                                <TextBlock Text="FinalDest"
-                                             Foreground="Yellow"
-                                             FontWeight="SemiBold"
-                                            FontSize="24"/>
-                            </ComboBox.Header>
-
-                        </ComboBox>
-
-                        <ComboBox Width="150"
-                                 
-                                  x:Name="CartonDestComboBox"
-                                  CornerRadius="12"
-                                  IsEditable="True"
-                                  IsTextSearchEnabled="True"
-                                  HorizontalAlignment="Stretch"                                   
-                                  PlaceholderText=" กรุณาเลือก "
-                                  ItemsSource="{Binding Carton}"
-                                  SelectedItem="{Binding SelectedCarton,Mode=TwoWay}" Margin="50,0,0,0">
-
-                            <ComboBox.Header>
-                                <TextBlock Text="Cartons"
-                                             Foreground="Orchid"
-                                             FontWeight="SemiBold"
-                                            FontSize="24"/>
-                            </ComboBox.Header>
-
-                        </ComboBox>-->
+                        
                     </StackPanel>
 
                 </Border>
-
-
-                <Border Grid.Column="1" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorSecondary}" Margin="50,20,0,0">
-
-                    <Button Content="Delete" 
-                            Command="{Binding DeleteCommand}"
-                            VerticalAlignment="Center"
-                            Width="200"
-                            Height="50"
-                            Margin="50,0,0,0"
-                            Style="{StaticResource MyButtonStyle}"/>
-
-
-                </Border>
-
+              
             </Grid>
 
-            <Grid Grid.Row="2">
+            <Grid Grid.Row="4">
                 <Border   CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorSecondary}" Margin="50,20,10,0">
 
                     <Grid>
@@ -224,6 +165,7 @@
                                 </controls:DataGrid.Resources>
 
 
+                                
 
                                 <controls:DataGrid.CellStyle>
                                     <Style TargetType="controls:DataGridCell">
@@ -232,16 +174,32 @@
                                         <Setter Property="HorizontalContentAlignment" Value="Center"/>
                                         <Setter Property="VerticalContentAlignment" Value="Center"/>
                                     </Style>
-
-
                                 </controls:DataGrid.CellStyle>
 
                                 <controls:DataGrid.Columns>
+
+                                    <controls:DataGridTemplateColumn Header="เลือก">
+                                        <controls:DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox
+                                                    IsChecked="{Binding IsCheck, Mode=TwoWay}"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    Margin="10,0,0,0"/>
+                                            </DataTemplate>
+                                        </controls:DataGridTemplateColumn.CellTemplate>
+                                    </controls:DataGridTemplateColumn>
+                                    
 
                                     <controls:DataGridTextColumn
                                                 Header="PalletNo"
                                                 Width="250"                                      
                                                 Binding="{Binding PalletNo}"/>
+
+                                    <controls:DataGridTextColumn
+                                                Header="OrderNo"
+                                                Width="250"                                      
+                                                Binding="{Binding OrderNo}"/>
 
 
                                     <controls:DataGridTextColumn
@@ -286,10 +244,6 @@
                                                 Binding="{Binding CreateDate}"/>
 
 
-
-
-
-
                                 </controls:DataGrid.Columns>
 
                             </controls:DataGrid>
@@ -308,13 +262,13 @@
 
                     <StackPanel Orientation="Horizontal">
 
-                        <!--<TextBox Header="Barcode Scan Box" Width="400" Height="60" Margin="50,0,0,0"
-                                  Text="{Binding BarcodeCarton , Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
-                                  x:Name="BarcodeCartonTextBox"
-                                  KeyDown="txt_BarcodeCarton_KeyDown" 
-                                  PlaceholderText="BarcodeCarton..."
-                                 HorizontalAlignment="Left"
-                                  />-->
+                        <StackPanel>
+                            <TextBlock Text="3. รื้องาน" FontSize="20" FontWeight="SemiBold"  VerticalAlignment="Center" Margin="20,0,0,0"/>
+                            <TextBlock Text="(Withdraw Carton)" FontSize="18" FontWeight="SemiBold"  VerticalAlignment="Center" Margin="20,0,0,0"/>
+                        </StackPanel>
+
+                        
+                                            
 
                         <ComboBox Width="250"
                                   
@@ -326,7 +280,7 @@
                                   HorizontalAlignment="Stretch"                                   
                                   PlaceholderText=" กรุณาเลือก "
                                   ItemsSource="{Binding Order}"
-                                  SelectedItem="{Binding SelectedOrder,Mode=TwoWay}" Margin="50,0,0,0">
+                                  SelectedItem="{Binding SelectedOrder,Mode=TwoWay}" Margin="150,0,0,0">
                             <ComboBox.Header>
                                 <TextBlock Text="OrderNo"
                                             Foreground="Red"
@@ -375,37 +329,112 @@
                             </ComboBox.Header>
                         </ComboBox>
 
-                        <ComboBox Width="150"
-         
-                                  x:Name="CartonDestComboBox"
-                                  CornerRadius="12"
-                                  IsEditable="True"
-                                  IsTextSearchEnabled="True"
-                                  HorizontalAlignment="Stretch"                                   
-                                  PlaceholderText=" กรุณาเลือก "
-                                  ItemsSource="{Binding Carton}"
-                                  SelectedItem="{Binding SelectedCarton,Mode=TwoWay}" Margin="50,0,0,0">
-
-                            <ComboBox.Header>
-                                <TextBlock Text="Cartons"
-                                            Foreground="Orchid"
-                                            FontWeight="SemiBold"
-                                            FontSize="24"/>
-                            </ComboBox.Header>
-
-                        </ComboBox>
+                       
 
                         <Button Content="Withdraw" 
-                                 Command="{Binding DeleteTextCommand}"
+                                 Command="{Binding WithdrawTextCommand}"
                                  VerticalAlignment="Center"
                                  Width="200"
                                  Height="50"
-                                 Margin="50,0,0,0"
-                                 Style="{StaticResource MyButtonStyle}"/>
+                                 Margin="80,0,0,0"
+                                 Style="{StaticResource MyButtonStyle}"
+                                Click="Withdraw_Click"
+                                />
 
                     </StackPanel>
                 </Border>
                 
+            </Grid>
+
+            <Grid Grid.Row="2">
+
+                <Border CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorSecondary}" Margin="50,20,10,0" >
+
+                    <StackPanel Orientation="Horizontal">
+
+                        <StackPanel>
+                            <TextBlock Text="2. ยกเลิกบางกล่อง (Order)" FontSize="20" FontWeight="SemiBold"  VerticalAlignment="Center" Margin="20,0,0,0"/>
+                            <TextBlock Text="(Cancle Cartons)" FontSize="18" FontWeight="SemiBold"  VerticalAlignment="Center" Margin="20,0,0,0"/>
+                        </StackPanel>
+                        
+
+
+                        <ComboBox Width="250"
+                      
+                      x:Name="Order_DeleteComboBox"
+                      
+                      CornerRadius="12"
+                      IsEditable="True"
+                      IsTextSearchEnabled="True"
+                      HorizontalAlignment="Stretch"                                   
+                      PlaceholderText=" กรุณาเลือก "
+                      ItemsSource="{Binding Order_Delete}"
+                      SelectedItem="{Binding SelectedOrder_Delete,Mode=TwoWay}" Margin="90,0,0,0">
+                            <ComboBox.Header>
+                                <TextBlock Text="OrderNo"
+                                Foreground="Red"
+                                FontWeight="SemiBold"
+                               FontSize="24"/>
+                            </ComboBox.Header>
+                        </ComboBox>
+
+                        <ComboBox Width="250"
+                      
+                      x:Name="Pack_DeleteComboBox"
+                      
+                      CornerRadius="12"
+                      IsEditable="True"
+                      IsTextSearchEnabled="True"
+                      HorizontalAlignment="Stretch"                                   
+                      PlaceholderText=" กรุณาเลือก "
+                      ItemsSource="{Binding Pack_Delete}"
+                      SelectedItem="{Binding SelectedPack_Delete,Mode=TwoWay}" Margin="50,0,0,0">
+                            <ComboBox.Header>
+                                <TextBlock Text="PackNo"
+                                Foreground="GreenYellow"
+                                FontWeight="SemiBold"
+                               FontSize="24"/>
+                            </ComboBox.Header>
+
+                        </ComboBox>
+
+                        <ComboBox Width="100"
+                      
+                      
+                      x:Name="FinalDest_DeleteComboBox"
+                      CornerRadius="12"
+                      IsEditable="True"
+                      IsTextSearchEnabled="True"
+                      HorizontalAlignment="Stretch"                                   
+                      PlaceholderText=" กรุณาเลือก "
+                      ItemsSource="{Binding FinalDest_Delete}"
+                      SelectedItem="{Binding SelectedFinalDest_Delete,Mode=TwoWay}" Margin="50,0,0,0">
+
+                            <ComboBox.Header>
+                                <TextBlock Text="FinalDest"
+                                 Foreground="Yellow"
+                                 FontWeight="SemiBold"
+                                FontSize="24"/>
+                            </ComboBox.Header>
+                        </ComboBox>
+
+  
+         
+                     
+
+                        <Button Content="Cancle" 
+                                 Command="{Binding DeleteTextCommand}"
+                                 VerticalAlignment="Center"
+                                 Width="200"
+                                 Height="50"
+                                 Margin="80,0,0,0"
+                                 Style="{StaticResource MyButtonStyle}"
+                                 Click="Delete_Click"
+                                />
+
+                    </StackPanel>
+                </Border>
+
             </Grid>
 
         </Grid>

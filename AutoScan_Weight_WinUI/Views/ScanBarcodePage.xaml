@@ -437,7 +437,7 @@
                                     </controls:DataGridTemplateColumn>
 
 
-                                    <controls:DataGridTemplateColumn 
+                                    <!--<controls:DataGridTemplateColumn 
                                                     Header="KeepingArea"
                                                     Width="200">
 
@@ -450,7 +450,7 @@
                                                 </Border>
                                             </DataTemplate>
                                         </controls:DataGridTemplateColumn.CellTemplate>
-                                    </controls:DataGridTemplateColumn>
+                                    </controls:DataGridTemplateColumn>-->
 
 
                                     <controls:DataGridTextColumn
@@ -577,7 +577,7 @@
                                     </controls:DataGridTemplateColumn>
 
 
-                                    <controls:DataGridTemplateColumn 
+                                    <!--<controls:DataGridTemplateColumn 
                                                 Header="KeepingArea"
                                                 Width="200">
 
@@ -590,7 +590,7 @@
                                                 </Border>
                                             </DataTemplate>
                                         </controls:DataGridTemplateColumn.CellTemplate>
-                                    </controls:DataGridTemplateColumn>
+                                    </controls:DataGridTemplateColumn>-->
 
 
                                     <controls:DataGridTextColumn
@@ -637,8 +637,8 @@
                         </Grid.RowDefinitions>
 
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="1270"/>
-                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="1100"/>
+                            <ColumnDefinition Width="480"/>
 
                         </Grid.ColumnDefinitions>
 

@@ -11,6 +11,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Windows.Media.AppBroadcasting;
 using static AutoScan_Weight_WinUI.Services.PalletOptimizerService;
 
 
@@ -30,6 +31,8 @@ namespace AutoScan_Weight_WinUI.ViewModels
         private List<DataCarton> data_cartons = new();
         private List<DataCarton> data_delete = new();
 
+        private List<PalletDetailModel> Show_Withdraw = new();
+
         [ObservableProperty]
         private ObservableCollection<string> packingList;
 
@@ -38,6 +41,7 @@ namespace AutoScan_Weight_WinUI.ViewModels
 
         [ObservableProperty]
         private ObservableCollection<string> order;
+
         [ObservableProperty]
         private string selectedOrder = string.Empty;
         [ObservableProperty]
@@ -56,6 +60,18 @@ namespace AutoScan_Weight_WinUI.ViewModels
         [ObservableProperty]
         private string barcodeCarton = string.Empty;
 
+        [ObservableProperty]
+        private ObservableCollection<string> order_Delete;
+        [ObservableProperty]
+        private string selectedOrder_Delete = string.Empty;
+        [ObservableProperty]
+        private ObservableCollection<string> pack_Delete;
+        [ObservableProperty]
+        private string selectedPack_Delete = string.Empty;
+        [ObservableProperty]
+        private ObservableCollection<string> finalDest_Delete;
+        [ObservableProperty]
+        private string selectedFinalDest_Delete = string.Empty;
 
         [ObservableProperty]
         private ObservableCollection<PalletDetailModel> dataWeight = new();
@@ -63,6 +79,10 @@ namespace AutoScan_Weight_WinUI.ViewModels
         bool IsCheck_Combo = false;
 
         string BarCodeCarton = string.Empty;
+
+        //public ObservableCollection<PalletDetailModel> Result_Select { get;} = new ();
+
+        private List<PalletDetailModel> Result_Select = new();
 
 
         public DeleteViewModel(QueryAll queryAll , ISerialPortService serialService)
@@ -89,6 +109,8 @@ namespace AutoScan_Weight_WinUI.ViewModels
             PackingList = new ObservableCollection<string>(cartons_pack.Select(c => c.DocNo).ToList());
 
 
+
+            // Withdraw and Delete Carton
             cartons_order = queryPallet.Orderwithdraw();
 
             Order = new ObservableCollection<string>(cartons_order
@@ -96,14 +118,30 @@ namespace AutoScan_Weight_WinUI.ViewModels
                 .Where(s => s != null)
                 .Distinct().ToList());
 
+            Order_Delete = new ObservableCollection<string>(cartons_order
+                .Select(x => x.OrderNo)
+                .Where(s => s != null)
+                .Distinct().ToList());
+
+
         }
 
+        ///////////////////////////////////////////////////////
+        // Delete Packinglist Function 
+        ///////////////////////////////////////////////////////
         partial void OnSelectedPackingChanged(string value)
         {
             if(value == null)
                 return;
 
-           var ShowPacking = new QueryPallet();
+            SelectedOrder = string.Empty;
+            SelectedOrder_Delete = string.Empty;
+            SelectedPack = string.Empty;
+            SelectedPack_Delete = string.Empty;
+            SelectedFinalDest = string.Empty;
+            SelectedFinalDest_Delete = string.Empty;    
+
+            var ShowPacking = new QueryPallet();
 
             PalletDetails = ShowPacking.ShowPalletDetails(SelectedPacking);
 
@@ -112,10 +150,20 @@ namespace AutoScan_Weight_WinUI.ViewModels
 
         }
 
+        ///////////////////////////////////////////////////////
+        // WithDraw Function 
+        ///////////////////////////////////////////////////////
+
         partial void OnSelectedOrderChanged(string value)
         {
             if (value == null)
                 return;
+            SelectedPacking = string.Empty;
+            SelectedOrder_Delete = string.Empty;
+            SelectedPack = string.Empty;
+            SelectedPack_Delete = string.Empty;
+            SelectedFinalDest = string.Empty;
+            SelectedFinalDest_Delete = string.Empty;
 
             Pack = new ObservableCollection<string>(cartons_order
                 .Where(x => x.OrderNo  == SelectedOrder )
@@ -130,6 +178,11 @@ namespace AutoScan_Weight_WinUI.ViewModels
         {
             if (value == null)
                 return;
+
+            
+            SelectedFinalDest = string.Empty;
+            SelectedFinalDest_Delete = string.Empty;
+
             FinalDest = new ObservableCollection<string>(cartons_order
                 .Where(x => x.OrderNo == SelectedOrder && x.DocNo == SelectedPack  )
                 .Select(x => x.FinalDest)
@@ -149,22 +202,84 @@ namespace AutoScan_Weight_WinUI.ViewModels
                 .Distinct()
                 .OrderBy(s => s)
                 .ToList());
+
+            Show_Withdraw = cartons_order
+                .Where(x => x.OrderNo == SelectedOrder && x.DocNo == SelectedPack && x.FinalDest == SelectedFinalDest)
+                .ToList();
+
+            DataWeight = new ObservableCollection<PalletDetailModel>(Show_Withdraw);
         }
 
-        partial void OnSelectedCartonChanged(string value)
+        ///////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////
+        // Delete Carton Function 
+        ///////////////////////////////////////////////////////
+
+        partial void OnSelectedOrder_DeleteChanged(string value)
         {
-            if (value == null)          
-            return;
+            if (value == null)
+                return;
+            SelectedPacking = string.Empty;
+            SelectedOrder = string.Empty;
+            SelectedPack = string.Empty;
+            SelectedPack_Delete = string.Empty;
+            SelectedFinalDest = string.Empty;
+            SelectedFinalDest_Delete = string.Empty;
 
-            var BarcodeCarton = new ObservableCollection<string>(cartons_order
-               .Where(x => x.OrderNo == SelectedOrder && x.DocNo == SelectedPack && x.FinalDest == SelectedFinalDest && x.Scancarton == SelectedCarton)
-               .Select(x => x.BarcodeCarton)
-               .Where(s => s != null)
-               .Distinct().ToList());
-
-            BarCodeCarton = BarcodeCarton.FirstOrDefault() ?? string.Empty;
-
+            Pack_Delete = new ObservableCollection<string>(cartons_order
+                .Where(x => x.OrderNo == SelectedOrder_Delete)
+                .Select(x => x.DocNo)
+                .Where(s => s != null)
+                .Distinct().ToList());
         }
+
+        partial void OnSelectedPack_DeleteChanged(string value)
+        {
+            if (value == null)
+                return;
+
+            SelectedFinalDest = string.Empty;
+            SelectedFinalDest_Delete = string.Empty;
+
+            FinalDest_Delete = new ObservableCollection<string>(cartons_order
+                .Where(x => x.OrderNo == SelectedOrder_Delete && x.DocNo == SelectedPack_Delete)
+                .Select(x => x.FinalDest)
+                .Where(s => s != null)
+                .Distinct().ToList());
+        }
+
+        partial void OnSelectedFinalDest_DeleteChanged(string value)
+        {
+            if (value == null)
+                return;
+
+            Carton = new ObservableCollection<string>(cartons_order
+                .Where(x => x.OrderNo == SelectedOrder_Delete && x.DocNo == SelectedPack_Delete && x.FinalDest == SelectedFinalDest_Delete)
+                .Select(x => x.Scancarton)
+                .Where(s => s != null)
+                .Distinct()
+                .OrderBy(s => s)
+                .ToList());
+
+            Show_Withdraw = cartons_order
+                .Where(x => x.OrderNo == SelectedOrder_Delete && x.DocNo == SelectedPack_Delete && x.FinalDest == SelectedFinalDest_Delete)
+                .ToList();
+
+            DataWeight = new ObservableCollection<PalletDetailModel>(Show_Withdraw);
+        }
+
+        public void Products_SelectionChanged(List<PalletDetailModel> selectedProducts)
+        {
+            Result_Select.Clear();
+            foreach (var product in selectedProducts)
+            {
+                Result_Select.Add(product);
+            }
+        }
+
+        // Buttom Delete Packinglist
 
         [RelayCommand]
         public async Task Delete()
@@ -189,17 +304,62 @@ namespace AutoScan_Weight_WinUI.ViewModels
 
         }
 
+        // Buttom Withdraw Carton
+
         [RelayCommand]
-        public async Task DeleteText()
+        public async Task WithdrawText()
         {
-            if (string.IsNullOrEmpty(SelectedOrder) || string.IsNullOrEmpty(SelectedPack) || string.IsNullOrEmpty(SelectedFinalDest) || string.IsNullOrEmpty(SelectedCarton) || string.IsNullOrEmpty(BarCodeCarton))
+            if (string.IsNullOrEmpty(SelectedOrder) || string.IsNullOrEmpty(SelectedPack) || string.IsNullOrEmpty(SelectedFinalDest) )
             {
                 App.DialogService.ShowMessageAsync("❌ Error", "กรุณาเลือกข้อมูลให้ครบ");
                 return;
             }
 
             var withdrawService = new CartonWithdrawService();
-            var result = withdrawService.WithdrawCarton(BarCodeCarton);
+            //var result = withdrawService.WithdrawCarton(BarCodeCarton);
+            var barcode = Result_Select.Select(p => p.BarcodeCarton).ToList();
+
+            if (Result_Select.Count == 0)
+            {
+                App.DialogService.ShowMessageAsync("❌ Error", "กรุณาเลือก Carton ที่ต้องการตัด");
+                return;
+            }
+
+          for (int i = 0; i < Result_Select.Count; i++)
+            {
+                var barcodeCarton = Result_Select[i].BarcodeCarton;
+                var result = await Task.Run(() => withdrawService.WithdrawCarton(barcodeCarton));
+            }
+
+            //var result = await Task.Run(() => withdrawService.WithdrawCarton(Result_Select.Select(p => p.BarcodeCarton).ToList().ToString()));
+
+            App.DialogService.ShowMessageAsync("✅ Withdraw", "ตัด Carton เรียบร้อย");
+
+        }
+
+        // Buttom Delete Carton
+
+        [RelayCommand]
+        public async Task DeleteText()
+        {
+
+            if (string.IsNullOrEmpty(SelectedOrder_Delete) || string.IsNullOrEmpty(SelectedPack_Delete) || string.IsNullOrEmpty(SelectedFinalDest_Delete))
+            {
+                App.DialogService.ShowMessageAsync("❌ Error", "กรุณาเลือกข้อมูลให้ครบ");
+                return;
+            }
+
+            var withdrawService = new CartonRemoveService();
+            //var result = withdrawService.WithdrawCarton(BarCodeCarton);
+            var barcode = Result_Select.Select(p => p.BarcodeCarton).ToList();
+
+            if (barcode.Count == 0)
+            {
+                App.DialogService.ShowMessageAsync("❌ Error", "กรุณาเลือก Carton ที่ต้องการลบ");
+                return;
+            }
+
+            var result = await Task.Run(() => withdrawService.RemoveCartons(barcode));
 
             App.DialogService.ShowMessageAsync("✅ Withdraw", "ตัด Carton เรียบร้อย");
 

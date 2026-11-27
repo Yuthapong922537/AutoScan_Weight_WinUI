@@ -276,7 +276,7 @@ namespace AutoScan_Weight_WinUI.Services
             {
                 if (connectSQL.YPTInnovation())
                 {
-                    sqlstr = @"SELECT a.* , b.ScanCarton , b.DocNo
+                    sqlstr = @"SELECT a.* , b.*
                             from FG_PalletDetail_Order  a  
                             left join FG_PalletDetail b on a.BarcodeCarton = b.BarcodeCarton
                             where b.InvoiceNo is null and b.CancelledDate is null
@@ -293,6 +293,12 @@ namespace AutoScan_Weight_WinUI.Services
                             DocNo = RS["DocNo"].ToString() ?? string.Empty,
                             FinalDest = RS["FinalDest"].ToString() ?? string.Empty,
                             Scancarton = RS["ScanCarton"].ToString() ?? string.Empty,
+                            PalletID = RS["PalletDetailID"].ToString() ?? string.Empty,
+                            PalletNo = RS["PalletNo"].ToString() ?? string.Empty,                       
+                            Warehouse = RS["Warehouse"].ToString() ?? string.Empty,                         
+                            InvoiceNo = RS["InvoiceNo"].ToString() ?? string.Empty,
+                            Customer = RS["Customer"].ToString() ?? string.Empty,
+                            PlaceStatus = RS["PlaceStatus"].ToString() ?? string.Empty,
 
 
                         });
@@ -300,6 +306,112 @@ namespace AutoScan_Weight_WinUI.Services
 
 
 
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+            finally
+            {
+                connectSQL.Close_Sql();
+            }
+            return result;
+        }
+
+        public List<Persentage> GetPercentage()
+        {
+            List<Persentage> result = new List<Persentage>();
+            ConnectSQL connectSQL = new ConnectSQL();
+            try
+            {
+                if (connectSQL.YPTInnovation())
+                {
+                    sqlstr = @"select  COUNT(*) AS TotalRows 
+                                from YPT_Innovation.dbo.FG_Warehouse_Area 
+                                where LEFT(AreaName, 1) IN ('A','B','C','D','E','F','G','J','K','L') 
+                                and AreaName not in ('A07','A08','A09','A10','A11','A12') and AreaName not in ('E01','E02','E03','E04') ";
+                    SqlCommand cmd = new SqlCommand(sqlstr, connectSQL.conn);
+                    RS = cmd.ExecuteReader();
+                    while (RS.Read())
+                    {
+                        result.Add(new Persentage
+                        {
+                            All_Persen = Convert.ToInt32(RS["TotalRows"])
+                            
+                        });
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+            finally
+            {
+                connectSQL.Close_Sql();
+            }
+            return result;
+        }
+
+        public List<Persentage> GetPercentage_Use()
+        {
+            List<Persentage> result = new List<Persentage>();
+            ConnectSQL connectSQL = new ConnectSQL();
+            try
+            {
+                if (connectSQL.YPTInnovation())
+                {
+                    sqlstr = @"select COUNT(*) AS TotalRows
+                                from YPT_Innovation.dbo.FG_Warehouse_Area 
+                                  where LEFT(AreaName, 1) IN ('A','B','C','D','E','F','G','J','K','L') 
+                                  and AreaName not in ('A07','A08','A09','A10','A11','A12') and AreaName not in ('E01','E02','E03','E04') 
+                                  and (PalletNo is not null AND LTRIM(RTRIM(PalletNo)) <> '') ";
+                    SqlCommand cmd = new SqlCommand(sqlstr, connectSQL.conn);
+                    RS = cmd.ExecuteReader();
+                    while (RS.Read())
+                    {
+                        result.Add(new Persentage
+                        {
+                            Use_Persen = Convert.ToInt32(RS["TotalRows"])
+                            
+                        });
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+            finally
+            {
+                connectSQL.Close_Sql();
+            }
+            return result;
+        }
+
+        public List<Persentage> GetPercentage_Borrow()
+        {
+            List<Persentage> result = new List<Persentage>();
+            ConnectSQL connectSQL = new ConnectSQL();
+            try
+            {
+                if (connectSQL.YPTInnovation())
+                {
+                    sqlstr = @"select COUNT(*) AS TotalRows 
+                              from YPT_Innovation.dbo.FG_Warehouse_Area 
+                              where LEFT(AreaName, 1) IN ('A','B','C','D','E','F','G','J','K','L') and (PalletNo is null or LTRIM(RTRIM(PalletNo)) = '') 
+                              and AreaName not in ('A07','A08','A09','A10','A11','A12') and AreaName not in ('E01','E02','E03','E04') ";
+                    SqlCommand cmd = new SqlCommand(sqlstr, connectSQL.conn);
+                    RS = cmd.ExecuteReader();
+                    while (RS.Read())
+                    {
+                        result.Add(new Persentage
+                        {
+                            Borrow_Persen = Convert.ToInt32(RS["TotalRows"])
+                            
+                        });
+                    }
                 }
             }
             catch (Exception ex)
